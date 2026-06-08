@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unlocked Love Story ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: Poppins;
+    background: black;
+    color: white;
+    overflow: hidden;
+}
+
+/* GALAXY BACKGROUND */
+.bg {
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, #ffffff22 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: move 60s linear infinite;
+    z-index: -1;
+}
+
+@keyframes move {
+    from {transform: translate(0,0);}
+    to {transform: translate(-500px,-500px);}
+}
+
+/* LOGIN SCREEN */
+#login {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+input {
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    text-align: center;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background: #ff4f81;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* STORY */
+#story {
+    display: none;
+    height: 100vh;
+    text-align: center;
+    padding: 50px;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 25px;
+    border-radius: 20px;
+    margin: 20px auto;
+    max-width: 600px;
+    backdrop-filter: blur(10px);
+}
+
+/* PROPOSAL */
+#final {
+    display: none;
+    height: 100vh;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.glow {
+    font-size: 3rem;
+    color: #ff4f81;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow: 0 0 10px #ff4f81;}
+    to {text-shadow: 0 0 40px #ff4f81;}
+}
+
+/* BUTTONS */
+.btn {
+    margin: 10px;
+}
+
+/* HEARTS */
+.heart {
+    position: fixed;
+    color: #ff4f81;
+    animation: float 6s linear;
+}
+
+@keyframes float {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOGIN -->
+<div id="login">
+    <h1>💖 Enter The Name To Unlock Love Story</h1>
+    <input id="nameInput" placeholder="Type name...">
+    <button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- STORY -->
+<div id="story">
+    <h1>Our Story Begins ✨</h1>
+
+    <div class="card" id="chapter">
+        Chapter 1: The moment I saw you… everything paused.
+    </div>
+
+    <button onclick="next()">Next ➡</button>
+</div>
+
+<!-- FINAL -->
+<div id="final">
+    <h1 class="glow">Will You Be Mine? ❤️</h1>
+
+    <div>
+        <button onclick="yes()">YES 💍</button>
+        <button onclick="no()">NO 💔</button>
+    </div>
+
+    <h2 id="result"></h2>
+</div>
+
+<script>
+
+let chapter = 0;
+
+function unlock() {
+    let name = document.getElementById("nameInput").value;
+
+    if(name.length < 1) {
+        alert("Enter a name ❤️");
+        return;
+    }
+
+    document.getElementById("login").style.display = "none";
+    document.getElementById("story").style.display = "block";
+
+    document.getElementById("music").play();
+}
+
+function next() {
+    chapter++;
+
+    let text = [
+        "Chapter 1: The moment I saw you… everything paused.",
+        "Chapter 2: You became my favorite thought every day.",
+        "Chapter 3: I started smiling for no reason… because of you.",
+        "Chapter 4: I realized I don't want anyone else.",
+        "Final Chapter: I just want YOU ❤️"
+    ];
+
+    document.getElementById("chapter").innerHTML = text[chapter];
+
+    if(chapter === text.length - 1) {
+        setTimeout(() => {
+            document.getElementById("story").style.display = "none";
+            document.getElementById("final").style.display = "flex";
+        }, 1500);
+    }
+}
+
+// YES
+function yes() {
+    document.getElementById("result").innerHTML = "She/He said YES ❤️✨";
+
+    for(let i=0;i<80;i++){
+        let h = document.createElement("div");
+        h.classList.add("heart");
+        h.innerHTML = "❤️";
+        h.style.left = Math.random()*100 + "vw";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    }
+}
+
+// NO
+function no() {
+    document.getElementById("result").innerHTML = "I'll wait for you… forever ❤️";
+}
+
+
+function fadeInMusic() {
+    let music = document.getElementById("music");
+    music.volume = 0;
+    music.play();
+
+    let vol = 0;
+    let fade = setInterval(() => {
+        if(vol < 0.7){
+            vol += 0.05;
+            music.volume = vol;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+}
+
+function unlock() {
+    let name = document.getElementById("nameInput").value;
+
+    if(name.length < 1) {
+        alert("kHANAK❤️");
+        return;
+    }
+
+    document.getElementById("login").style.display = "none";
+    document.getElementById("story").style.display = "block";
+
+    // play song after user interaction (browser requirement)
+    let music = document.getElementById("music");
+    music.volume = 0.7;
+    music.play();
+}
+
+
+
+</script>
+
+</body>
+</html>
